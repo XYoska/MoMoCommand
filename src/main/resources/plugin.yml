@@ -1,0 +1,16 @@
+name: MoMoCommand
+version: 1.0
+main: cn.momo.command.Main
+authors: [xy_oska]
+description: 自动执行指令插件
+api-version: 1.19
+load: STARTUP
+commands:
+  moc:
+    description: MoMoCommand 插件命令
+    usage: /moc reload
+    permission: momocommand.reload
+permissions:
+  momocommand.reload:
+    description: 允许重载 MoMoCommand 插件
+    default: op
