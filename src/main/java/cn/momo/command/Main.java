@@ -13,6 +13,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
+import java.io.FileWriter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -51,15 +52,22 @@ public class Main extends JavaPlugin implements Listener, CommandExecutor {
         File configFile = new File(getDataFolder(), "config.yml");
         if (!configFile.exists()) {
             getDataFolder().mkdirs();
-            config = YamlConfiguration.loadConfiguration(configFile);
-            // 添加默认配置
-            List<String> defaultCommands = new ArrayList<>();
-            defaultCommands.add("give %player% diamond 1");
-            defaultCommands.add("wait 1");
-            defaultCommands.add("say Welcome %player%!");
-            config.set("commands", defaultCommands);
-            try {
-                config.save(configFile);
+            try (FileWriter writer = new FileWriter(configFile)) {
+                writer.write("# MoMoCommand 插件配置文件\n");
+                writer.write("# 本插件用于在玩家进入服务器时自动执行指定指令\n");
+                writer.write("# \n");
+                writer.write("# 变量说明：\n");
+                writer.write("# %player% - 会被替换为玩家名称\n");
+                writer.write("# \n");
+                writer.write("# wait命令说明：\n");
+                writer.write("# 使用wait <ticks>可以等待指定tick后执行下一个指令\n");
+                writer.write("# 例如：wait 20 表示等待20tick（1秒）后执行\n");
+                writer.write("# 注意：只支持整数\n");
+                writer.write("# \n");
+                writer.write("commands:\n");
+                writer.write("  - \"give %player% diamond 1\"\n");
+                writer.write("  - \"wait 20\"\n");
+                writer.write("  - \"say Welcome %player%!\"\n");
             } catch (Exception e) {
                 e.printStackTrace();
             }
