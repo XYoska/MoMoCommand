@@ -2,7 +2,7 @@
 
 ## 简介
 
-MoMoCommand 是一个 Minecraft 插件，用于在玩家进入服务器时自动执行指定的指令。该插件支持 Bukkit、Paper 和 Folia 等服务器类型。
+MoMoCommand 是一个 Minecraft 插件，用于在玩家进入服务器时自动执行指定的指令。该插件支持 Bukkit、Paper 和 Folia 等服务器类型(虽然但是只测试了paper及其leaf分支)。
 
 ## 功能
 
